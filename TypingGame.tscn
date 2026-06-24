@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://csngfspmjumsw"]
+
+[ext_resource type="Script" uid="uid://cxn0w2te5ig1b" path="res://TypingGame.gd" id="1_aiv67"]
+
+[node name="Control" type="Control" unique_id=1649040308]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_aiv67")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=79693079]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+bbcode_enabled = true
+fit_content = true
