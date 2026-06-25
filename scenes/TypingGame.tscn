@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://csngfspmjumsw"]
+
+[ext_resource type="Script" uid="uid://dj6m4550xetcp" path="res://scripts/TypingGame.gd" id="1_0o30a"]
+[ext_resource type="FontFile" uid="uid://beljvgmp4x5hs" path="res://fonts/BitcountSingle-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="2_b5x6v"]
+[ext_resource type="Texture2D" uid="uid://brbcbxloiva4y" path="res://images/typeWriter.png" id="3_b5x6v"]
+
+[sub_resource type="Animation" id="Animation_6b1tl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("victory screen:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(390, -334)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RichTextLabel:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [""]
+}
+
+[sub_resource type="Animation" id="Animation_cnlc2"]
+resource_name = "win animation"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("victory screen:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.16666669, 1.0666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(390, -334), Vector2(390, 9)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RichTextLabel:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.26666668),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [""]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6w6hn"]
+_data = {
+&"RESET": SubResource("Animation_6b1tl"),
+&"win animation": SubResource("Animation_cnlc2")
+}
+
+[node name="Control" type="Control" unique_id=1649040308]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_0o30a")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=79693079]
+z_index = 1
+layout_mode = 0
+offset_left = 387.0
+offset_top = 30.0
+offset_right = 1527.0
+offset_bottom = 360.0
+theme_override_fonts/normal_font = ExtResource("2_b5x6v")
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+fit_content = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1903457192]
+libraries/ = SubResource("AnimationLibrary_6w6hn")
+
+[node name="victory screen" type="RichTextLabel" parent="." unique_id=1691153579]
+z_index = 2
+layout_mode = 0
+offset_left = 390.0
+offset_top = -334.0
+offset_right = 1530.0
+offset_bottom = -4.0
+theme_override_font_sizes/normal_font_size = 200
+bbcode_enabled = true
+text = "[center][color=green]you win!!!"
+
+[node name="typewriter" type="Sprite2D" parent="." unique_id=1687443650]
+position = Vector2(960, 540)
+texture = ExtResource("3_b5x6v")
+
+[node name="background" type="Sprite2D" parent="." unique_id=597588263]
+z_index = -1
