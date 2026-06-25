@@ -15,15 +15,18 @@ func _ready() -> void:
 	return;
 
 func GenerateString():
-	var file = FileAccess.open("res://scripts/10000-words.txt", FileAccess.READ);
+	var file = FileAccess.open("res://scripts/1000-most-common-words.txt", FileAccess.READ);
 	var content = file.get_as_text();
 	file.close();
 
-	var words = content.split("/n", false);
-	var numOfwords = 10;
-	targetText += words[randi() % words.size()];
-	for i in numOfwords:
-		targetText += " " + words[randi() % words.size()];
+	content = content.replace("\n", " ").replace("\r", " ")
+	var words = content.split(" ", false);
+	print(words.size());
+	targetText = Array(words).pick_random();
+
+	var numOfWords = 20;
+	for i in range(numOfWords - 1):
+		targetText += " " + Array(words).pick_random();
 	UpdateDisplay();
 	return;
 

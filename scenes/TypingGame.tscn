@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dj6m4550xetcp" path="res://scripts/TypingGame.gd" id="1_0o30a"]
 [ext_resource type="FontFile" uid="uid://beljvgmp4x5hs" path="res://fonts/BitcountSingle-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="2_b5x6v"]
-[ext_resource type="Texture2D" uid="uid://brbcbxloiva4y" path="res://images/typeWriter.png" id="3_b5x6v"]
+[ext_resource type="Texture2D" uid="uid://bhrj8isf3w8vn" path="res://images/typeWriter.png" id="3_b5x6v"]
 
 [sub_resource type="Animation" id="Animation_6b1tl"]
 length = 0.001
@@ -104,3 +104,14 @@ texture = ExtResource("3_b5x6v")
 
 [node name="background" type="Sprite2D" parent="." unique_id=597588263]
 z_index = -1
+
+[node name="timer" type="RichTextLabel" parent="." unique_id=1284341503]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 103.0
+offset_right = 287.0
+offset_bottom = 223.0
+theme_override_font_sizes/normal_font_size = 85
+bbcode_enabled = true
+text = "[center][color=red]20:00"
+tab_size = 0
